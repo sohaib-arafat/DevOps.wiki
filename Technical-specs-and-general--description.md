@@ -23,4 +23,8 @@
 
 
 ### How does the API classify the uploads under their appropriate environmental concern?
-The user is not required t provied the envroinel cocnern for anything uploaded.Insteda we created an AI powerd text matcher using the RoBERTa large model and exposing it using Flask.What it does that it matches a recives a certain phrase and a set of other phrass and returns wither any of the phrrases mathed the menaing fo the main inout phrase.We also nused this API for handling text based alerts and text search operations.You can find more about it here: [NLP Matcher](https://github.com/sohaib-arafat/nlp_matcher)
+The user is not required to provide the environmental concern for anything uploaded. Instead, we created an AI-powered text matcher that runs on the [RoBERTa Large](https://huggingface.co/roberta-large) model and exposed it using Flask. What it does is that it matches a certain phrase and a set of other phrases and returns whether any of the phrases matched the meaning of the main input phrase. We also used this API for handling text-based alerts and text search operations. You can find more about it here: [NLP Matcher](https://github.com/sohaib-arafat/nlp_matcher).
+
+### How do we handle user defined alerts?
+Alerts ,ust be fired whenevr thetre is a new entry in the databse that mactes the laerts trigger.BUt it not efficnt to handle them directly in the API.The response time would rise seignficlaty on data and rteports uplaonf operation.Triggirng an extrenl script using HTTP requests is not also that effcient.It requires a one isnatnce of the script runnig for each upload.Imagen there is 10 uploads at the dame time that would be costly.Instaed we used [Google Cloud Pub Sub](https://cloud.google.com/pubsub?hl=en) asyncrous messging service
+
