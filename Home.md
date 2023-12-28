@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Introduction
 Welcome to the Eco Track API documentation. This guide will help you understand the key features and usage of our API.
 
@@ -11,3 +9,7 @@ To get started, follow these steps:
 4. Start making requests.
 
 For detailed API documentation, refer to the [API Endpoints](API-Endpoints) section.
+
+You can either set it up locally with your own database and Google Cloud project or by using the online version under this URL:
+
+[https://eco-track-55bldnw2za-zf.a.run.app](https://eco-track-55bldnw2za-zf.a.run.app)
