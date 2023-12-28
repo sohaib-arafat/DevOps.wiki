@@ -32,4 +32,4 @@ Alerts must be fired whenever there is a new entry in the database that matches 
 They are all hosted using Google Cloud, but each of them uses a different service. The Eco Track API and Alerts Handler use [Google Cloud Functions](https://cloud.google.com/eventarc/docs/run/pubsub), a serverless event-driven computing service similar to AWS Lambda. The NLP Matcher API uses [Google Cloud Run](https://cloud.google.com/eventarc/docs/run/pubsub), a serverless computing service that allows you to run Docker images in the cloud. The database is also hosted using [Google Cloud SQL](https://cloud.google.com/sql?hl=en), which is similar to AWS RDS service.
 
 
-
+### Other technical details
