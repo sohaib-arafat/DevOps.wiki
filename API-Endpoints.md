@@ -138,11 +138,71 @@ The profile endpoint includes the following sub-endpoints and methods:
       Internal Server Error
       ```
 
-- `GET /profile/scoreboard` - Get scoreboard
+- `GET /scoreboard` - Get useres with the highest points scoreboard
+  - Responses:
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+    - If successful, it will return a response similar to this:
+      ```
+      [
+        {
+          "FirstName": "Sohaib",
+          "LastName": "Arafat",
+          "Email": "sohaib.arafat@outlook.com",
+          "Profession": "Student",
+          "Score": 48,
+          "Concerns": ["forest fire"]
+        }
+      ]
+      ```
 
-- `GET /profile/:email` - Find specific user
 
-- `GET /profile/concern/:concern` - Find users by concern
+- `GET /profile/:email` - Get user profile by email
+  - Responses:
+    - If the user profile is found, the response will be similar to this:
+      ```
+      {
+        "FirstName": "Sohaib",
+        "LastName": "Arafat",
+        "Email": "sohaib.arafat@outlook.com",
+        "Profession": "Student",
+        "Concerns": ["forest fire"]
+      }
+      ```
+    - If the user is not found, the response will be:
+      ```
+      User not found
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+
+- `GET /profile/concern/:concern` - Get profiles by concern
+  - Responses:
+    - If profiles with the concern are found, the response will be similar to this:
+      ```
+      [
+        {
+          "FirstName": "Sohaib",
+          "LastName": "Arafat",
+          "Email": "sohaib.arafat@outlook.com",
+          "Profession": "Student",
+          "Concerns": ["forest fire"]
+        }
+      ]
+      ```
+    - If no profiles with the concern are found, the response will be:
+      ```
+      No profiles found with the specified concern
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+
 
 For detailed information on each endpoint and method, refer to the corresponding section in the API documentation.
 
