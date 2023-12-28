@@ -64,6 +64,20 @@ The profile endpoint includes the following sub-endpoints and methods:
     }
     ```
     - At least one field must be present in the request body.
+  - Responses:
+    - If the update is successful, the response will be:
+      ```
+      Profile and concerns updated successfully
+      ```
+    - If the user is not found, the response will be:
+      ```
+      User not found
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+
 
 - `PATCH /profile/update_password` - Update password
   - Request Body:
