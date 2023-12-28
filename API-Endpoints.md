@@ -203,4 +203,23 @@ The profile endpoint includes the following sub-endpoints and methods:
       Internal Server Error
       ```
 
+### Concerns Endpoint
+#### Authentication Requirement:
+All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
+
+The concerns endpoint includes the following sub-endpoints and methods:
+- `POST /concerns/add/:concern` - Add a new concern
+  - Responses:
+    - If the concern is added successfully, the response will be:
+      ```
+      Concern added successfully
+      ```
+    - If the concern already exists, the response will be:
+      ```
+      Concern already exists the name "example"
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
 
