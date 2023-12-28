@@ -205,7 +205,7 @@ The profile endpoint includes the following sub-endpoints and methods:
 
 ### Concerns Endpoint
 #### Authentication Requirement:
-All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
+All endpoints require the Bearer Auth Token to be included in the Authorization header of the request.
 
 The concerns endpoint includes the following sub-endpoints and methods:
 - `POST /concerns/add/:concern` - Add a new concern
@@ -237,3 +237,39 @@ The concerns endpoint includes the following sub-endpoints and methods:
       Internal Server Error
       ```
 
+### Alerts Endpoint
+#### Authentication Requirement:
+All endpoints require the Bearer Auth Token to be included in the Authorization header of the request.
+
+The alerts endpoint includes the following sub-endpoints and methods:
+-`POST /alerts/set - Set a new alert`
+   - Request Body:
+     - Example for type "data":
+       ```json
+       {
+         "type": "data",
+         "trigger": "numeric",
+         "value": 50,
+         "operation": ">",
+         "identifier": "CO2 sensor",
+         "name": "forest fire"
+       }
+       ```
+     - Example for type "report":
+       ```json
+       {
+         "type": "report",
+         "trigger": "text",
+         "value": "emergency",
+         "name": "emergency alert"
+       }
+       ```
+   - Responses:
+     - If the alert is set successfully, the response will be:
+       ```
+       Alert set successfully
+       ```
+     - If there is an internal server error, the response will be:
+       ```
+       Internal Server Error
+       ```
