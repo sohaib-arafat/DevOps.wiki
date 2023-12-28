@@ -33,3 +33,43 @@ They are all hosted using Google Cloud, but each of them uses a different servic
 
 
 ### Other technical details
+
+- We used Node.js with Express.js to build the Eco Track API, while the NLP Matcher API is built using Flask.
+- To make the code more organized and readable, we created our own version of the MySQL2 package QueryAsync:
+
+   ```javascript
+   const queryAsync = async (sql, params) => {
+       return new Promise((resolve, reject) => {
+           con.query(sql, params, (err, result) => {
+               if (err) {
+                   reject(err);
+               } else {
+                   resolve(result);
+               }
+           });
+       });
+   };
+ 
+It wraps around  the promise returned by the query and resolve it:
+   ```javascript
+    const existingUserQuery = "SELECT Email FROM Profile WHERE Email = ?";
+    const result = await queryAsync(existingUserQuery, [email.toLowerCase()]);
+   ```
+#### Dependencies Used in the project:
+ - "@google-cloud/pubsub": [Google Cloud Pub/Sub](https://www.npmjs.com/package/@google-cloud/pubsub)
+ - "axios": [Axios](https://www.npmjs.com/package/axios)
+ - "bcrypt": [Bcrypt](https://www.npmjs.com/package/bcrypt)
+ - "dotenv": [Dotenv](https://www.npmjs.com/package/dotenv)
+ - "express": [Express](https://www.npmjs.com/package/express)
+ - "express-session": [Express Session](https://www.npmjs.com/package/express-session)
+ - "firebase-admin": [Firebase Admin](https://www.npmjs.com/package/firebase-admin)
+ - "firebase-functions": [Firebase Functions](https://www.npmjs.com/package/firebase-functions)
+ - "fs": [File System](https://www.npmjs.com/package/fs)
+ - "jsonwebtoken": [JSON Web Token](https://www.npmjs.com/package/jsonwebtoken)
+ - "moment": [Moment.js](https://www.npmjs.com/package/moment)
+ - "mysql": [MySQL](https://www.npmjs.com/package/mysql)
+ - "mysql2": [MySQL2](https://www.npmjs.com/package/mysql2)
+ - "nodemon": [Nodemon](https://www.npmjs.com/package/nodemon)
+ - "npx": [NPM Exec](https://www.npmjs.com/package/npx)
+ - "path": [Path](https://www.npmjs.com/package/path)
+ - "promise-mysql": [Promise MySQL](https://www.npmjs.com/package/promise-mysql)
