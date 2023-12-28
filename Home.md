@@ -8,7 +8,7 @@ To get started, follow these steps:
 3. Obtain API key.
 4. Start making requests.
 
-For detailed API documentation, refer to the [API Endpoints](API-Endpoints) section.
+For detailed API documentation, refer to the [API Endpoints](API-Endpoints) section and 
 
 You can either set it up locally with your own database and Google Cloud project or by using the online version under this URL:
 
