@@ -87,6 +87,20 @@ The profile endpoint includes the following sub-endpoints and methods:
       "new_password": "newPassword"
     }
     ```
+  - Responses:
+    - If the password update is successful, the response will be:
+      ```
+      Password updated successfully
+      ```
+    - If the current password is incorrect, the response will be:
+      ```
+      Current password is incorrect
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+
 
 - `POST /profile/add_concern/:concern` - Add concern
 
