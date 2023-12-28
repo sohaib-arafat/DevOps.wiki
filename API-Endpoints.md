@@ -1,4 +1,6 @@
 ### Profile Endpoint
+#### Authentication Requirement:
+All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
 
 The profile endpoint includes the following sub-endpoints and methods:
 
@@ -103,6 +105,38 @@ The profile endpoint includes the following sub-endpoints and methods:
 
 
 - `POST /profile/add_concern/:concern` - Add concern
+  - Responses:
+    - If the concern does not exist in the database, the response will be:
+      ```
+      Concern does not exist in the database. Please add the concern to the database first or check if it exists under another name.
+      ```
+    - If the concern already exists for the user, the response will be:
+      ```
+      Concern already exists for the user
+      ```
+    - If the concern is added successfully, the response will be:
+      ```
+      Concern added successfully
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+
+- `DELETE /profile/delete` - Delete user profile
+  - Responses:
+    - If the user profile is deleted successfully, the response will be:
+      ```
+      User profile deleted successfully
+      ```
+    - If the user is not found, the response will be:
+      ```
+      User not found
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
 
 - `GET /profile/scoreboard` - Get scoreboard
 
