@@ -273,3 +273,10 @@ The alerts endpoint includes the following sub-endpoints and methods:
        ```
        Internal Server Error
        ```
+### `/uploads` Endpoint
+#### Authentication Requirement:
+All endpoints require the Bearer Auth Token to be included in the Authorization header of the request.
+
+The `/uploads` endpoint includes the following sub-endpoints and methods:
+
+
