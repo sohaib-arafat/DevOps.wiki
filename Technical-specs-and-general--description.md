@@ -23,4 +23,4 @@
 
 
 ### How does the API classify the uploads under their appropriate environmental concern?
-The user is not required t provied the envroinel cocnern for anything uploaded.Insteda we created an AI powerd text matcher.What bit does that it matches a recives a certain phrase and a set of other phrass and returns wither any of the phrrases mathed the menaing fo the main inout phrase
+The user is not required t provied the envroinel cocnern for anything uploaded.Insteda we created an AI powerd text matcher using the RoBERTa large model and exposing it using Flask.What it does that it matches a recives a certain phrase and a set of other phrass and returns wither any of the phrrases mathed the menaing fo the main inout phrase.We also nused this API for handling text based alerts and text search operations.You can find more about it here: [NLP Matcher](https://github.com/sohaib-arafat/nlp_matcher)
