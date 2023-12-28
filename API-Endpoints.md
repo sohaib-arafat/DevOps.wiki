@@ -1,0 +1,87 @@
+### Profile Endpoint
+
+The profile endpoint includes the following sub-endpoints and methods:
+
+- `POST /profile/register` - Register new account
+  - Request Body:
+    ```json
+    {
+      "first_name": "String",
+      "last_name": "String",
+      "email": "String",
+      "password": "String",
+      "profession": "String (Optional)"
+    }
+    ```
+  - Responses:
+    - If the email already exists, the response will be:
+      ```
+      Email already exists
+      ```
+    - If the registration is successful, the response will be:
+      ```
+      Registration successful. You can now proceed.
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+
+- `POST /profile/login` - User login
+  - Request Body:
+    ```json
+    {
+      "email": "String",
+      "password": "String"
+    }
+    ```
+  - Responses:
+    - If the email or password is incorrect, the response will be:
+      ```
+      Incorrect email or password
+      ```
+    - If the user doesn't exist, the response will be:
+      ```
+      User doesn't exist
+      ```
+    - If there is an internal server error, the response will be:
+      ```
+      Internal Server Error
+      ```
+    - Successful response containing a bearer authentication token:
+      ```
+      Bearer Authentication Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+      ```
+
+- `PATCH /profile/update` - Update profile
+  - Request Body:
+    ```json
+    {
+      "new_first_name": "String (Optional)",
+      "new_last_name": "String (Optional)",
+      "new_profession": "String (Optional)",
+      "new_concerns": ["String"] (Optional)
+    }
+    ```
+    - At least one field must be present in the request body.
+
+- `PATCH /profile/update_password` - Update password
+  - Request Body:
+    ```json
+    {
+      "current_password": "currentPassword",
+      "new_password": "newPassword"
+    }
+    ```
+
+- `POST /profile/add_concern/:concern` - Add concern
+
+- `GET /profile/scoreboard` - Get scoreboard
+
+- `GET /profile/:email` - Find specific user
+
+- `GET /profile/concern/:concern` - Find users by concern
+
+For detailed information on each endpoint and method, refer to the corresponding section in the API documentation.
+
+Feel free to let me know if there's anything else you need!
