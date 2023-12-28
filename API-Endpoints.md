@@ -222,4 +222,18 @@ The concerns endpoint includes the following sub-endpoints and methods:
       ```
       Internal Server Error
       ```
+### GET /concerns - Get all concerns
+- Responses:
+  - If the concerns are retrieved successfully, the response will be similar to this:
+    ```
+    [
+      {
+        "Concern": "forest fires"
+      }
+    ]
+    ```
+  - If there is an internal server error, the response will be:
+    ```
+    Internal Server Error
+    ```
 
