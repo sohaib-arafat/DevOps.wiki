@@ -1,4 +1,4 @@
-### Profile Endpoint
+### `/profile`  Endpoint
 #### Authentication Requirement:
 All endpoints, except for login and register, require the Bearer Auth Token to be included in the Authorization header of the request.
 
@@ -203,7 +203,7 @@ The profile endpoint includes the following sub-endpoints and methods:
       Internal Server Error
       ```
 
-### Concerns Endpoint
+### `/concerns`  Endpoint
 #### Authentication Requirement:
 All endpoints require the Bearer Auth Token to be included in the Authorization header of the request.
 
@@ -237,7 +237,7 @@ The concerns endpoint includes the following sub-endpoints and methods:
       Internal Server Error
       ```
 
-### Alerts Endpoint
+### `/alerts` Endpoint
 #### Authentication Requirement:
 All endpoints require the Bearer Auth Token to be included in the Authorization header of the request.
 
