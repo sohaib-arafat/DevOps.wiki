@@ -204,6 +204,3 @@ The profile endpoint includes the following sub-endpoints and methods:
       ```
 
 
-For detailed information on each endpoint and method, refer to the corresponding section in the API documentation.
-
-Feel free to let me know if there's anything else you need!
